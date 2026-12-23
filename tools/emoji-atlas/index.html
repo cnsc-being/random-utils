@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <title>Emoji Atlas — meanings made simple</title>
+  <style>
+    :root {
+      --bg: #f6f4ef; --paper: #fffefa; --ink: #24231f; --muted: #77756e;
+      --line: #e9e5dc; --accent: #d97736; --accent-soft: #f7e9dc;
+      --shadow: 0 12px 32px rgba(43, 37, 27, .06); --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: min(1180px, calc(100% - 36px)); margin: 0 auto; padding: 26px 0 60px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:52px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.5px; font-size:18px; }
+    .brand-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:13px; background:#25241f; color:white; font-size:22px; }
+    .top-note { color:var(--muted); font-size:13px; }
+    .hero { max-width:820px; margin:0 auto 34px; text-align:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 11px; border:1px solid #ead8c8; background:#fff9f2; border-radius:999px; color:#9a592c; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    h1 { margin:17px 0 9px; font-size:clamp(38px, 6vw, 65px); line-height:1.02; letter-spacing:-3.4px; font-weight:800; }
+    h1 span { color:var(--accent); }
+    .hero p { margin:0 auto; color:var(--muted); font-size:16px; max-width:600px; }
+    .search-wrap { margin:29px auto 0; max-width:760px; position:relative; }
+    .search-box { display:flex; align-items:center; gap:12px; padding:9px 10px 9px 18px; border:1px solid #e6e1d7; border-radius:17px; background:var(--paper); box-shadow:var(--shadow); }
+    .search-icon { color:#9c988f; font-size:22px; }
+    #search { min-width:0; flex:1; border:0; outline:0; background:transparent; color:var(--ink); font-size:16px; padding:9px 0; }
+    #search::placeholder { color:#aaa69e; }
+    .key { color:#89857d; border:1px solid var(--line); border-radius:6px; background:#faf9f5; padding:3px 7px; font-size:11px; }
+    .clear-btn { border:0; background:transparent; color:#8c887f; padding:8px; border-radius:9px; display:none; }
+    .clear-btn:hover { background:#f1eee7; }
+    .search-hint { margin-top:10px; color:#8b887f; font-size:12px; }
+    .search-hint b { color:#5d5a53; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:37px 0 17px; }
+    .toolbar h2 { margin:0; font-size:18px; letter-spacing:-.4px; }
+    .count { color:var(--muted); font-size:13px; }
+    .filters { display:flex; gap:8px; overflow-x:auto; padding:3px 0 13px; scrollbar-width:thin; }
+    .chip { white-space:nowrap; border:1px solid var(--line); background:rgba(255,254,250,.75); color:#646159; border-radius:999px; padding:8px 13px; font-size:12px; font-weight:650; transition:.15s ease; }
+    .chip:hover { border-color:#d6b69d; color:#8a4d25; }
+    .chip.active { color:#fff; background:#292822; border-color:#292822; }
+    .detail { display:none; position:relative; margin:12px 0 22px; padding:22px; border:1px solid #e8dfd2; border-radius:var(--radius); background:linear-gradient(120deg,#fffdf8,#fff7ee); box-shadow:var(--shadow); }
+    .detail.show { display:grid; grid-template-columns:100px 1fr; gap:22px; }
+    .detail-emoji { display:grid; place-items:center; align-self:start; min-height:100px; border:1px solid #eee3d7; background:#fff; border-radius:17px; font-size:58px; }
+    .detail-top { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+    .detail h3 { margin:0 0 4px; font-size:21px; letter-spacing:-.5px; }
+    .detail-meta { color:var(--muted); font-size:12px; }
+    .close-detail { border:0; background:transparent; color:#8a867e; font-size:20px; padding:0 4px; }
+    .detail-copy { color:#5f5c54; margin:13px 0 8px; }
+    .keywords { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 13px; }
+    .keyword { border-radius:7px; background:#f0ece4; color:#69655c; padding:3px 8px; font-size:11px; }
+    .example { padding:12px 14px; border-radius:12px; background:#fff; border:1px solid #eee8df; color:#444139; }
+    .example strong { display:block; color:#8b572f; font-size:10px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:3px; }
+    .detail-actions { display:flex; gap:8px; margin-top:12px; }
+    .action { border:1px solid var(--line); background:#fff; color:#4d4a43; border-radius:9px; padding:7px 11px; font-size:12px; font-weight:650; }
+    .action.primary { background:#292822; border-color:#292822; color:white; }
+    .grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; }
+    .emoji-card { min-width:0; min-height:118px; text-align:left; position:relative; padding:13px 12px 12px; border:1px solid var(--line); border-radius:15px; background:rgba(255,254,250,.88); transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease; }
+    .emoji-card:hover { transform:translateY(-2px); border-color:#ddc4ad; box-shadow:0 7px 18px rgba(43,37,27,.06); }
+    .emoji-card.selected { border-color:#d78a51; box-shadow:0 0 0 2px #f6dfcb; background:#fffaf5; }
+    .glyph { font-size:32px; line-height:1.2; display:block; margin-bottom:9px; min-height:38px; }
+    .emoji-name { display:block; color:#37352f; font-size:11px; line-height:1.3; font-weight:700; overflow-wrap:anywhere; }
+    .emoji-group { display:block; margin-top:5px; color:#98948b; font-size:10px; }
+    .copy-mini { position:absolute; top:7px; right:7px; opacity:0; border:0; border-radius:7px; background:#f2eee7; color:#625d54; padding:4px 6px; font-size:10px; }
+    .emoji-card:hover .copy-mini, .copy-mini:focus { opacity:1; }
+    .load-row { text-align:center; padding:26px 0 10px; }
+    .load-more { border:1px solid #ded8ce; background:#fffefa; padding:11px 19px; color:#45423b; border-radius:11px; font-weight:700; }
+    .load-more:hover { border-color:#c98a5b; }
+    .empty { display:none; text-align:center; padding:50px 20px; border:1px dashed #dcd6ca; border-radius:18px; color:var(--muted); background:#fbfaf6; }
+    .empty .big { font-size:42px; margin-bottom:8px; }
+    .status { margin-top:28px; padding:11px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border:1px solid var(--line); border-radius:12px; color:#77736a; font-size:11px; background:rgba(255,254,250,.55); }
+    .status strong { color:#4d4a43; }
+    .dot { display:inline-block; width:7px; height:7px; border-radius:99px; background:#d18a4f; margin-right:7px; }
+    .dot.ok { background:#559b70; } .dot.err { background:#c65b51; }
+    footer { margin-top:23px; color:#918d84; font-size:11px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:#786f62; text-decoration:underline; text-underline-offset:3px; }
+    .toast { position:fixed; bottom:22px; left:50%; transform:translate(-50%,15px); opacity:0; pointer-events:none; background:#292822; color:#fff; border-radius:10px; padding:10px 15px; font-size:13px; box-shadow:var(--shadow); transition:.2s ease; z-index:10; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:1000px) { .grid { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+    @media (max-width:760px) { header { margin-bottom:40px; } .top-note { display:none; } .grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; } .emoji-card { min-height:112px; padding:11px 9px; } .detail.show { grid-template-columns:72px 1fr; gap:14px; padding:16px; } .detail-emoji { min-height:72px; font-size:42px; } }
+    @media (max-width:480px) { .shell { width:calc(100% - 24px); padding-top:17px; } h1 { letter-spacing:-2px; } .hero p { font-size:14px; } .grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .toolbar { align-items:flex-end; } .key { display:none; } .detail.show { grid-template-columns:1fr; } .detail-emoji { width:76px; min-height:76px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="brand-mark">✳</span><span>Emoji Atlas</span></div>
+      <div class="top-note">A little more meaning behind every symbol.</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">The emoji reference library</div>
+      <h1>Every emoji, <span>understood.</span></h1>
+      <p>Search an emoji, a feeling, or a word. Explore what it commonly means and how it can fit naturally into a message.</p>
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="search" type="search" autocomplete="off" placeholder="Try “grateful”, “celebration”, “😂” or “red heart”…" aria-label="Search emojis by emoji, name or meaning" />
+          <span class="key">/</span>
+          <button class="clear-btn" id="clearSearch" aria-label="Clear search">✕</button>
+        </div>
+        <div class="search-hint">Search by <b>emoji</b>, <b>name</b>, <b>meaning</b> or <b>keyword</b>.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="toolbar">
+        <h2 id="sectionTitle">Explore all emojis</h2>
+        <div class="count" id="count">Preparing the catalogue…</div>
+      </div>
+      <nav class="filters" id="filters" aria-label="Emoji categories">
+        <button class="chip active" data-group="all">All emojis</button>
+      </nav>
+      <div class="detail" id="detail" aria-live="polite"></div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <div class="empty" id="empty"><div class="big">🔎</div><strong>No matching emoji found</strong><br />Try another word, meaning or emoji.</div>
+      <div class="load-row"><button class="load-more" id="loadMore" hidden>Load more emojis</button></div>
+    </section>
+
+    <div class="status" id="status"><span><span class="dot"></span><strong>Connecting to the Unicode emoji catalogue…</strong></span><span>Unicode Emoji 18.0</span></div>
+    <footer>
+      <span>Meanings are common interpretations; context and culture can change how an emoji is read.</span>
+      <span>Catalogue: <a href="https://www.unicode.org/emoji/charts/emoji-list.html" target="_blank" rel="noreferrer">Unicode Emoji Charts</a></span>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  'use strict';
+  const STATIC_DATA_URL = 'https://staticdata.dev/v1/emoji.min.json';
+  const EMOJI_TEST_URL = 'https://www.unicode.org/Public/18.0.0/emoji/emoji-test.txt';
+  const CLDR_URL = 'https://cdn.jsdelivr.net/gh/unicode-org/cldr@main/common/annotations/en.xml';
+  const PAGE_SIZE = 96;
+  const $ = (s) => document.querySelector(s);
+  const searchInput = $('#search'), grid = $('#grid'), detail = $('#detail');
+  let all = [], annotations = new Map(), filtered = [], visible = PAGE_SIZE, activeGroup = 'all', selected = null;
+  let toastTimer;
+
+  const fallback = [
+    ['😀','grinning face','Smileys & Emotion','happy, joy, cheerful'],['😃','grinning face with big eyes','Smileys & Emotion','happy, excited, upbeat'],['😄','grinning face with smiling eyes','Smileys & Emotion','joy, warm, happy'],['😁','beaming face with smiling eyes','Smileys & Emotion','grin, proud, happy'],['😆','grinning squinting face','Smileys & Emotion','laugh, fun, excited'],['😅','grinning face with sweat','Smileys & Emotion','nervous, relief, awkward'],['😂','face with tears of joy','Smileys & Emotion','laugh, funny, hilarious'],['🤣','rolling on the floor laughing','Smileys & Emotion','rofl, laugh, hilarious'],['😊','smiling face with smiling eyes','Smileys & Emotion','warm, kind, pleased'],['🙂','slightly smiling face','Smileys & Emotion','friendly, okay, polite'],['😉','winking face','Smileys & Emotion','wink, playful, joke'],['🥰','smiling face with hearts','Smileys & Emotion','love, affection, gratitude'],['😍','smiling face with heart-eyes','Smileys & Emotion','love, admiration, adore'],['😘','face blowing a kiss','Smileys & Emotion','kiss, affection, love'],['🤗','smiling face with open hands','Smileys & Emotion','hug, warmth, welcome'],['🤔','thinking face','Smileys & Emotion','think, curious, consider'],['😎','smiling face with sunglasses','Smileys & Emotion','cool, confident, relaxed'],['🥳','partying face','Smileys & Emotion','party, celebrate, birthday'],['😭','loudly crying face','Smileys & Emotion','cry, sad, overwhelmed'],['😴','sleeping face','Smileys & Emotion','sleep, tired, rest'],['🙏','folded hands','People & Body','thanks, please, gratitude, pray'],['👏','clapping hands','People & Body','applause, well done, celebrate'],['👍','thumbs up','People & Body','yes, good, approve'],['👎','thumbs down','People & Body','no, dislike, disagree'],['🙌','raising hands','People & Body','celebrate, praise, hooray'],['💪','flexed biceps','People & Body','strength, effort, strong'],['❤️','red heart','Smileys & Emotion','love, care, affection'],['🧡','orange heart','Smileys & Emotion','warmth, care, friendship'],['💛','yellow heart','Smileys & Emotion','joy, friendship, positivity'],['💚','green heart','Smileys & Emotion','nature, growth, wellbeing'],['💙','blue heart','Smileys & Emotion','trust, calm, loyalty'],['💜','purple heart','Smileys & Emotion','love, support, admiration'],['✨','sparkles','Symbols','special, magic, highlight'],['🎉','party popper','Activities','celebrate, party, success'],['🎂','birthday cake','Food & Drink','birthday, celebration'],['📅','calendar','Objects','date, schedule, event'],['⏰','alarm clock','Objects','time, reminder, wake up'],['📍','round pushpin','Travel & Places','location, place, pin'],['🚗','automobile','Travel & Places','car, drive, travel'],['☀️','sun','Travel & Places','sunny, weather, bright'],['🌱','seedling','Animals & Nature','growth, nature, new beginning'],['🌈','rainbow','Travel & Places','hope, pride, color'],['☕','hot beverage','Food & Drink','coffee, tea, break'],['🍕','pizza','Food & Drink','food, meal, pizza'],['📞','telephone receiver','Objects','call, contact, phone'],['💬','speech balloon','Smileys & Emotion','message, chat, conversation'],['✅','check mark button','Symbols','done, complete, approved'],['⚠️','warning','Symbols','caution, alert, important'],['➡️','right arrow','Symbols','next, direction, forward'],['🌍','globe showing Europe-Africa','Travel & Places','world, earth, global']
+  ];
+
+  function clean(s) { return (s || '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function titleCase(s) { return clean(s).replace(/\b\w/g, c => c.toUpperCase()); }
+  function parseEmojiTest(text) {
+    let group = 'Other', subgroup = '';
+    const rows = [], seen = new Set();
+    for (const line of text.split(/\r?\n/)) {
+      const gm = line.match(/^# group: (.+)$/); if (gm) { group = gm[1].trim(); continue; }
+      const sm = line.match(/^# subgroup: (.+)$/); if (sm) { subgroup = sm[1].trim(); continue; }
+      const m = line.match(/^\s*([0-9A-F ]+)\s*;\s*(fully-qualified|component)\s*#\s*(\S+)\s+E[\d.]+\s+(.+?)\s*$/);
+      if (!m) continue;
+      const cps = m[1].trim().split(/\s+/).map(h => parseInt(h, 16));
+      const glyph = String.fromCodePoint(...cps);
+      if (seen.has(glyph)) continue;
+      seen.add(glyph);
+      const component = m[2] === 'component';
+      rows.push({ emoji:glyph, name:m[4].trim(), group: component ? 'Components' : group, subgroup: component ? 'emoji-component' : subgroup, code:m[1].trim(), component, keywords:[] });
+    }
+    return rows;
+  }
+  function parseAnnotations(xmlText) {
+    const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+    if (doc.querySelector('parsererror')) throw new Error('Could not parse annotation data');
+    const map = new Map();
+    doc.querySelectorAll('annotation[cp]').forEach(node => {
+      const cp = node.getAttribute('cp');
+      const value = (node.textContent || '').trim();
+      const entry = map.get(cp) || { name:'', keywords:[] };
+      if (node.getAttribute('type') === 'tts') entry.name = value;
+      else entry.keywords = value.split('|').map(x => x.trim()).filter(Boolean);
+      map.set(cp, entry);
+    });
+    return map;
+  }
+  function makeMeaning(item, words) {
+    const name = item.name.toLowerCase();
+    const joined = words.slice(0,5).join(', ');
+    if (item.component) return 'A visual component used on its own or as part of a combined emoji. It can modify a person or gesture.';
+    if (/heart/.test(name)) return 'Often used to express love, affection, care, support or a particular mood. The colour and context can add nuance.';
+    if (/flag:/.test(name) || item.group.includes('Flags')) return 'Represents a country, region or identity. Often used to show location, origin or support.';
+    if (/face|cat face|monkey face/.test(name)) return joined ? `An expression or reaction commonly associated with ${joined}.` : `A facial expression used to convey ${clean(name.replace(/face/i,'')) || 'a feeling or reaction'}.`;
+    if (/hand|finger|fist|thumb|clapping|palms/.test(name)) return joined ? `A gesture commonly used for ${joined}.` : 'A hand gesture that can signal an action, reaction, greeting or feeling.';
+    if (item.group === 'People & Body') return joined ? `Often associated with ${joined}.` : 'Represents a person, body part, role, activity or human interaction.';
+    if (item.group === 'Animals & Nature') return joined ? `Associated with ${joined}.` : 'Represents an animal, plant, natural element or the environment.';
+    if (item.group === 'Food & Drink') return joined ? `Associated with ${joined}.` : 'Represents food, a drink, a meal or something related to eating.';
+    if (item.group === 'Travel & Places') return joined ? `Often used for ${joined}.` : 'Represents a place, vehicle, journey, landmark or direction.';
+    if (item.group === 'Activities') return joined ? `Often associated with ${joined}.` : 'Represents a sport, hobby, game, event or celebration.';
+    if (item.group === 'Objects') return joined ? `Often used in contexts involving ${joined}.` : 'Represents an object, tool, device, item or everyday activity.';
+    if (item.group === 'Symbols') return joined ? `Commonly signals ${joined}.` : 'A sign or symbol used to communicate a status, idea, instruction or alert.';
+    return joined ? `Commonly associated with ${joined}.` : `A symbol representing ${clean(name)}.`;
+  }
+  function exampleFor(item, words) {
+    const name = item.name.toLowerCase(), w = words[0] || '';
+    if (item.component) return `Try it as part of a combined emoji: “${item.emoji}”`;
+    if (/flag:/.test(name)) return `“Sending greetings from here ${item.emoji}”`;
+    if (/heart/.test(name)) return `“Sending a little love your way ${item.emoji}”`;
+    if (/birthday|cake/.test(name)) return `“Hope you have a wonderful birthday ${item.emoji}”`;
+    if (/calendar|clock|watch|hourglass|stopwatch/.test(name)) return `“Let's keep this on the calendar ${item.emoji}”`;
+    if (/car|bus|train|airplane|bicycle|motorcycle|ship|scooter/.test(name)) return `“On my way ${item.emoji}”`;
+    if (/coffee|tea|beverage|cup/.test(name)) return `“Taking a little break ${item.emoji}”`;
+    if (/clapping|thumbs up|check mark/.test(name)) return `“Well done! ${item.emoji}”`;
+    if (/folded hands|handshake/.test(name)) return `“Thank you for your help ${item.emoji}”`;
+    if (/sun|moon|star|rainbow|flower|seedling|tree/.test(name)) return `“A little moment to appreciate this ${item.emoji}”`;
+    if (item.group === 'Smileys & Emotion') return `“This is exactly how I feel ${item.emoji}”`;
+    if (item.group === 'People & Body') return `“Sending this your way ${item.emoji}”`;
+    if (item.group === 'Animals & Nature') return `“Look what I spotted ${item.emoji}”`;
+    if (item.group === 'Food & Drink') return `“This is on the menu today ${item.emoji}”`;
+    if (item.group === 'Travel & Places') return `“Here's a little update from my trip ${item.emoji}”`;
+    if (item.group === 'Activities') return `“Who's joining? ${item.emoji}”`;
+    if (item.group === 'Objects') return `“This could come in handy ${item.emoji}”`;
+    if (item.group === 'Symbols') return `“Just a quick note ${item.emoji}”`;
+    return `“Adding this to the conversation ${item.emoji}”`;
+  }
+  function enrich(rows) {
+    return rows.map(item => {
+      const a = annotations.get(item.emoji) || {};
+      const name = a.name || item.name;
+      const keywords = a.keywords?.length ? a.keywords : fallbackKeywords(item.name, item.group);
+      const enriched = {...item, displayName:name, keywords};
+      enriched.meaning = makeMeaning(enriched, keywords);
+      enriched.example = exampleFor(enriched, keywords);
+      return enriched;
+    });
+  }
+  function fallbackKeywords(name, group) {
+    const s = name.toLowerCase();
+    const rules = [
+      [/happy|smil|grin|joy|laugh|beam/,['happy','joy','smile','cheerful']], [/sad|cry|tear|frown/,['sad','cry','disappointed','emotional']], [/heart|love|kiss/,['love','care','affection','warmth']], [/hand|thumb|clap|fist|palm/,['gesture','hand','support','reaction']], [/sun|moon|star|cloud|rain|wind|fire|flower|tree|leaf/,['nature','weather','outdoors','environment']], [/food|apple|bread|cake|coffee|tea|pizza|drink/,['food','drink','meal','everyday']], [/car|bus|train|airplane|ship|bicycle|motorcycle/,['travel','transport','journey','vehicle']], [/clock|calendar|watch|hourglass/,['time','date','schedule','reminder']], [/flag/,['flag','country','region','identity']]
+    ];
+    for (const [re, words] of rules) if (re.test(s)) return words;
+    return [clean(group).toLowerCase(), ...s.split(/\s+/).slice(0,3)];
+  }
+  function normalize(s) { return (s || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[_-]+/g,' ').trim(); }
+  function searchable(item) { return normalize([item.emoji,item.name,item.displayName,item.group,item.subgroup,item.keywords.join(' '),item.meaning].join(' ')); }
+  function renderFilters() {
+    const groups = [...new Set(all.map(x => x.group))];
+    const node = $('#filters');
+    node.innerHTML = '<button class="chip active" data-group="all">All emojis</button>' + groups.map(g => `<button class="chip" data-group="${escapeHtml(g)}">${escapeHtml(g)}</button>`).join('');
+  }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function render() {
+    const q = normalize(searchInput.value);
+    filtered = all.filter(x => (activeGroup === 'all' || x.group === activeGroup) && (!q || searchable(x).includes(q)));
+    visible = PAGE_SIZE;
+    $('#sectionTitle').textContent = q ? 'Search results' : activeGroup === 'all' ? 'Explore all emojis' : activeGroup;
+    $('#count').textContent = `${filtered.length.toLocaleString()} ${filtered.length === 1 ? 'emoji' : 'emojis'} found`;
+    $('#empty').style.display = filtered.length ? 'none' : 'block';
+    drawCards();
+  }
+  function drawCards() {
+    const slice = filtered.slice(0, visible);
+    grid.innerHTML = slice.map((x,i) => `<button class="emoji-card ${selected?.emoji === x.emoji ? 'selected':''}" data-index="${i}" title="${escapeHtml(x.displayName)}" aria-label="${escapeHtml(x.emoji+' '+x.displayName)}"><span class="glyph">${x.emoji}</span><span class="emoji-name">${escapeHtml(x.displayName)}</span><span class="emoji-group">${escapeHtml(x.group)}</span><span class="copy-mini" data-copy="${i}" title="Copy emoji">Copy</span></button>`).join('');
+    $('#loadMore').hidden = visible >= filtered.length;
+  }
+  function selectItem(item) {
+    selected = item;
+    const kws = item.keywords.slice(0,9).map(k => `<span class="keyword">${escapeHtml(k)}</span>`).join('');
+    detail.innerHTML = `<div class="detail-emoji">${item.emoji}</div><div><div class="detail-top"><div><h3>${escapeHtml(item.displayName)}</h3><div class="detail-meta">${escapeHtml(item.group)} · ${escapeHtml(titleCase(item.subgroup))}</div></div><button class="close-detail" id="closeDetail" aria-label="Close details">×</button></div><p class="detail-copy">${escapeHtml(item.meaning)}</p><div class="keywords">${kws}</div><div class="example"><strong>Example in a message</strong>${escapeHtml(item.example)}</div><div class="detail-actions"><button class="action primary" id="copyEmoji">Copy emoji</button><button class="action" id="copyExample">Copy example</button></div></div>`;
+    detail.classList.add('show');
+    drawCards();
+    $('#copyEmoji').addEventListener('click', () => copyText(item.emoji, 'Emoji copied'));
+    $('#copyExample').addEventListener('click', () => copyText(item.example, 'Example copied'));
+    $('#closeDetail').addEventListener('click', () => { selected = null; detail.classList.remove('show'); drawCards(); });
+  }
+  async function copyText(text, message) {
+    try { await navigator.clipboard.writeText(text); showToast(message); }
+    catch { const t = document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); showToast(message); } catch { showToast('Copy is not available in this browser'); } t.remove(); }
+  }
+  function showToast(message) { const t=$('#toast'); t.textContent=message; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1700); }
+  function setStatus(message, state='loading') { const dot=state==='ok'?'ok':state==='err'?'err':''; $('#status').innerHTML=`<span><span class="dot ${dot}"></span><strong>${escapeHtml(message)}</strong></span><span>Unicode Emoji 18.0</span>`; }
+
+  $('#filters').addEventListener('click', e => {
+    const btn = e.target.closest('[data-group]'); if (!btn) return;
+    activeGroup = btn.dataset.group; selected = null; detail.classList.remove('show');
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === btn)); render();
+  });
+  grid.addEventListener('click', e => {
+    const card=e.target.closest('.emoji-card'); if (!card) return;
+    const i=Number(card.dataset.index), item=filtered[i];
+    if (e.target.closest('.copy-mini')) { copyText(item.emoji,'Emoji copied'); return; }
+    selectItem(item);
+  });
+  searchInput.addEventListener('input', () => {
+    $('#clearSearch').style.display = searchInput.value ? 'block' : 'none';
+    selected=null; detail.classList.remove('show'); render();
+  });
+  $('#clearSearch').addEventListener('click', () => { searchInput.value=''; $('#clearSearch').style.display='none'; searchInput.focus(); render(); });
+  $('#loadMore').addEventListener('click', () => { visible += PAGE_SIZE; drawCards(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) { e.preventDefault(); searchInput.focus(); }
+    if (e.key === 'Escape' && document.activeElement === searchInput) { searchInput.value=''; $('#clearSearch').style.display='none'; render(); }
+  });
+
+  async function init() {
+    try {
+      let rows = [];
+      // CORS-enabled mirror of Unicode's Emoji 18.0 fully-qualified RGI set.
+      try {
+        const dataResponse = await fetch(STATIC_DATA_URL, {cache:'force-cache'});
+        if (!dataResponse.ok) throw new Error(`Emoji data returned ${dataResponse.status}`);
+        const data = await dataResponse.json();
+        rows = data.map(x => ({ emoji:x.emoji, name:x.name, group:x.group, subgroup:x.subgroup, code:x.codepoints, component:false, keywords:[], version:x.version }));
+      } catch (mirrorError) {
+        // Direct Unicode file is the authoritative fallback if the mirror is unavailable.
+        const response = await fetch(EMOJI_TEST_URL, {cache:'force-cache'});
+        if (!response.ok) throw new Error(`Unicode data returned ${response.status}`);
+        rows = parseEmojiTest(await response.text());
+      }
+      if (!rows.length) throw new Error('The Unicode catalogue was empty');
+      setStatus(`Loaded ${rows.length.toLocaleString()} Unicode emoji`, 'ok');
+      all = enrich(rows);
+      renderFilters(); render();
+      // Annotations add searchable natural-language keywords when available.
+      try {
+        const cr = await fetch(CLDR_URL, {cache:'force-cache'});
+        if (cr.ok) {
+          annotations = parseAnnotations(await cr.text());
+          all = enrich(rows); render();
+          setStatus(`Ready · ${all.length.toLocaleString()} emoji with meanings`, 'ok');
+        } else setStatus(`Ready · ${all.length.toLocaleString()} emoji; using built-in meaning hints`, 'ok');
+      } catch { setStatus(`Ready · ${all.length.toLocaleString()} emoji; using built-in meaning hints`, 'ok'); }
+    } catch (err) {
+      all = enrich(fallback.map(([emoji,name,group,keywords]) => ({emoji,name,group,subgroup:'common',keywords:keywords.split(', '),component:false,code:''})));
+      renderFilters(); render();
+      setStatus('Could not reach the full Unicode catalogue. Showing a small offline sample.', 'err');
+      console.warn('Emoji catalogue load failed:', err);
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>

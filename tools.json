@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "id": "emoji-atlas",
+      "name": "Emoji Atlas",
+      "description": "Search the emoji catalogue by character, name or meaning. Explore interpretations, keywords and example messages.",
+      "category": "Text & language",
+      "icon": "😀",
+      "path": "./tools/emoji-atlas/",
+      "cta": "Explore emojis",
+      "status": "available"
+    }
+  ]
+}
